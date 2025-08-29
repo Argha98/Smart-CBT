@@ -1,0 +1,1 @@
+Complete Path Details - C:\Users\HP\my-electron-app\dist\my-electron-app-win32-x64\my-electron-app.exe

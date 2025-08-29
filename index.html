@@ -1,0 +1,2674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Four Pillars of OOP in Python</title>
+    <!--<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Poppins:wght@300;400;600&family=Raleway:wght@800&display=swap" rel="stylesheet"> -->
+    <!-- Add this instead -->
+<link rel="stylesheet" href="fonts/font-awesome/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Poppins:wght@300;400;600&family=Raleway:wght@800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .page {
+            display: none;
+            position: relative;
+            min-height: 100vh;
+            padding: 2rem;
+            background: rgba(0, 0, 30, 0.7);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .active {
+            display: block;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .bg-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            25% { transform: translate(20px, 20px); }
+            50% { transform: translate(0, 40px); }
+            75% { transform: translate(-20px, 20px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header and Title Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleGlow 2s infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            from { text-shadow: 0 0 5px rgba(79, 172, 254, 0.5); }
+            to { text-shadow: 0 0 20px rgba(0, 242, 254, 0.8); }
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+        }
+
+        .author-info {
+            font-size: 1.2rem;
+            margin: 0.5rem 0;
+            color: #a0d2ff;
+        }
+
+        /* Content Styles */
+        .content {
+            background: rgba(10, 15, 40, 0.8);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            margin: 2rem 0;
+            min-height: 60vh;
+        }
+
+        .card {
+            background: rgba(20, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(100, 150, 255, 0.3);
+        }
+
+        .pillar-card {
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 50, 100, 0.8);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-right: 1.5rem;
+            color: #4facfe;
+        }
+
+        .pillar-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #00f2fe;
+        }
+
+        .pillar-content p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        /* Code Examples */
+        .code-block {
+            background: #0d1b2a;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            border-left: 4px solid #4facfe;
+        }
+
+        .code-keyword {
+            color: #ff79c6;
+        }
+
+        .code-function {
+            color: #50fa7b;
+        }
+
+        .code-variable {
+            color: #f1fa8c;
+        }
+
+        .code-comment {
+            color: #6272a4;
+        }
+
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        .nav-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn i {
+            margin: 0 0.5rem;
+        }
+
+        .home-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(20, 30, 60, 0.9);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: rgba(30, 40, 80, 0.7);
+            border-radius: 10px;
+        }
+
+        .question h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: #00f2fe;
+        }
+        
+        .question p {
+            margin-bottom: 1rem;
+        }
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .option {
+            background: rgba(50, 70, 120, 0.7);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .option:hover {
+            background: rgba(70, 100, 180, 0.8);
+            transform: translateX(5px);
+        }
+        
+        .fill-blank {
+            background: #0d1b2a;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 1rem 0;
+        }
+        
+        .fill-input {
+            background: #1e2850;
+            color: white;
+            border: 1px solid #4facfe;
+            border-radius: 4px;
+            padding: 5px;
+            font-family: 'Courier New', monospace;
+            width: 150px;
+            margin: 0 5px;
+        }
+
+        .timer {
+            font-size: 1.2rem;
+            text-align: center;
+            margin: 1rem 0;
+            padding: 0.5rem;
+            background: rgba(255, 0, 0, 0.2);
+            border-radius: 5px;
+        }
+
+        .results {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .results h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #ffcc00;
+        }
+
+        .score {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin: 1rem 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Animations */
+        .animated-text {
+            animation: slideIn 1s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+        .delay-4 { animation-delay: 0.8s; }
+        .delay-5 { animation-delay: 1s; }
+
+        /* Audio Controls */
+        .audio-control {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s ease;
+        }
+
+        .audio-control:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .audio-control i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        /* Thank You Page */
+        .thank-you {
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .thank-you h1 {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            color: #ffcc00;
+            animation: rainbow 3s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { color: #ffcc00; }
+            25% { color: #4facfe; }
+            50% { color: #00f2fe; }
+            75% { color: #ff9a9e; }
+            100% { color: #ffcc00; }
+        }
+
+        .thank-you p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+
+        /* QUIZ-SPECIFIC STYLES */
+        .quiz-container-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #00f2fe;
+        }
+
+        .timer {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: rgba(255, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 30px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            background: rgba(30, 40, 80, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .saq-input {
+            width: 100%;
+            padding: 15px;
+            background: #1e2850;
+            color: white;
+            border: 1px solid #4facfe;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            margin: 15px 0;
+        }
+
+        .feedback {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            min-height: 1.5rem;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .feedback.correct {
+            background: rgba(80, 250, 123, 0.2);
+            color: #50fa7b;
+            border: 1px solid #50fa7b;
+        }
+
+        .feedback.incorrect {
+            background: rgba(255, 107, 107, 0.2);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.submit-btn {
+            background: linear-gradient(45deg, #50fa7b, #2ecc71);
+        }
+
+        .btn.next-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+        }
+
+        .results {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .results h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffcc00;
+        }
+
+        .score {
+            font-size: 5rem;
+            font-weight: bold;
+            color: #4facfe;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        .score-breakdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .score-card {
+            background: rgba(30, 40, 80, 0.7);
+            padding: 20px;
+            border-radius: 15px;
+            min-width: 200px;
+            flex: 1;
+            text-align: center;
+        }
+
+        .score-card h3 {
+            margin-bottom: 15px;
+            color: #00f2fe;
+            font-size: 1.5rem;
+        }
+
+        .score-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        .result-message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .retake-btn {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .retake-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Option selection */
+        .option.selected {
+            background: rgba(100, 150, 255, 0.8) !important;
+            border: 2px solid #00f2fe !important;
+            transform: scale(1.05) !important;
+        }
+
+        /* Menu System Styles */
+        .menu-system {
+            position: relative;
+            margin: 2rem auto;
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .main-menu-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            margin-bottom: 1rem;
+            z-index: 11;
+            position: relative;
+        }
+
+        .primary-submenu, .about-submenu, .contents-display {
+            display: none;
+            background: rgba(20, 30, 60, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+            margin: 1rem auto;
+        }
+
+        .menu-btn {
+            background: rgba(30, 50, 100, 0.8);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem 0;
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            border: 1px solid rgba(100, 150, 255, 0.3);
+        }
+
+        .menu-btn:hover {
+            background: rgba(50, 80, 150, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .close-btn {
+            background: rgba(200, 50, 50, 0.7);
+            margin-top: 15px;
+        }
+
+        .content-display {
+            display: none;
+            background: rgba(20, 30, 60, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            width: 80%;
+            max-height: 70vh;
+            overflow-y: auto;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1000;
+        }
+
+        .content-text {
+            padding: 15px;
+            line-height: 1.6;
+            text-align: left;
+        }
+        
+       /* SIMULATION STYLES */
+        .simulation-content {
+            margin-top: 2rem;
+            border-radius: 15px;
+            overflow: hidden;
+            background: rgba(15, 25, 50, 0.8);
+        }
+        
+        .concept-header {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: rgba(25, 35, 70, 0.9);
+        }
+        
+        .concept-icon {
+            font-size: 3rem;
+            margin-right: 20px;
+            color: #4facfe;
+        }
+        
+        .concept-info h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: #00f2fe;
+        }
+        
+        .simulation-area {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .explanation {
+            display: none; /* Hide duplicate explanations */
+        }
+        
+        .interactive {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(20, 30, 60, 0.7);
+            border-radius: 15px;
+            padding: 20px;
+            width: 100%;
+        }
+        
+        .simulation-container {
+            background: rgba(30, 40, 80, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 300px;
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .control-group {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .control-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #a0d2ff;
+        }
+        
+        .control-group input, .control-group select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(50, 70, 120, 0.7);
+            border: 1px solid #4facfe;
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .sim-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .sim-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .visualization {
+            margin-top: 20px;
+            background: rgba(30, 40, 80, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .object {
+            background: rgba(79, 172, 254, 0.2);
+            border: 2px solid #4facfe;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            min-width: 200px;
+            text-align: center;
+        }
+        
+        .object h4 {
+            color: #ffcc00;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(100, 150, 255, 0.3);
+            padding-bottom: 8px;
+        }
+        
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.5rem;
+            }
+            .simulation-area {
+                flex-direction: column;
+            }
+            .options {
+                grid-template-columns: 1fr;
+            }
+            .nav-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+         /* Footer Styles */
+        .footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 15, 0.8);
+            padding: 4.5px 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 10;
+        }
+        
+        .footer p {
+            font-size: 1.1rem;
+            color: #a0d2ff;
+            letter-spacing: 1px;
+        }
+        
+        .footer .highlight {
+            color: #ffcc00;
+            font-weight: 500;
+        }
+        
+        .footer .version {
+            font-size: 0.89rem;
+            opacity: 0.7;
+            margin-top: 1.75px;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bg-animation"></div>
+
+    <!-- Audio Control -->
+    <div class="audio-control" id="audio-control">
+        <i class="fas fa-volume-up"></i>
+    </div>
+
+    <!-- Audio elements for each page -->
+    <audio id="page1-audio" src="C:\Users\HP\my-electron-app\audio/page.mp3" loop autoplay></audio>
+    <audio id="page2-audio" src="C:\Users\HP\my-electron-app\audio/page.mp3" loop autoplay></audio>
+    <audio id="page3-audio" src="C:\Users\HP\my-electron-app\audio/page3.mp3" loop autoplay></audio>
+    <audio id="page4-audio" src="C:\Users\HP\my-electron-app\audio/page4.mp3" loop autoplay></audio>
+    <audio id="page5-audio" src="C:\Users\HP\my-electron-app\audio/page5.mp3" loop autoplay></audio>
+    <audio id="page6-audio" src="C:\Users\HP\my-electron-app\audio/page6.mp3" loop autoplay></audio>
+    <audio id="page7-audio" src="C:\Users\HP\my-electron-app\audio/page7.mp3" loop autoplay></audio>
+    <audio id="page8-audio" src="C:\Users\HP\my-electron-app\audio/page.mp3" loop autoplay></audio>
+    <audio id="page9-audio" src="C:\Users\HP\my-electron-app\audio/page.mp3" loop autoplay></audio>
+    <!-- Page 1: Title Page -->
+    <section class="page active" id="page1">
+        <div class="container">
+            <div class="header">
+                <h1 class="title animated-text">COMPUTER-ASSISTED EDUCATION</h1>
+                <h2 class="subtitle animated-text delay-1">ON FOUR PILLARS OF OOP USING PYTHON</h2>
+                <div class="author-info animated-text delay-2">BY ARGHA MUKHERJEE</div>
+                <div class="author-info animated-text delay-3">ROLL NO: 002430402014</div>
+                <div class="author-info animated-text delay-4">M. TECH IT (COURSEWARE ENGINEERING)</div>
+                <div class="author-info animated-text delay-5">GUIDED BY JOYDEEP MUKHERJEE</div>
+                <div class="author-info animated-text delay-5">SCHOOL OF EDUCATION TECHNOLOGY</div>
+                <div class="author-info animated-text delay-5">JADAVPUR UNIVERSITY</div>
+            </div>
+            
+            <div class="nav-buttons">
+                <div></div>
+                <button class="nav-btn" onclick="navigatePage(2)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 2: Welcome Page with Menu System -->
+    <section class="page" id="page2">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Welcome to the Interactive Learning Experience</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text" style="text-align: center; padding: 3rem;">
+                    <h2 style="font-size: 2.5rem; margin-bottom: 2rem; color: #00f2fe;">
+                        Explore the Four Pillars of OOP in Python
+                    </h2>
+                    
+                    <!-- Main Menu Button -->
+                    <div class="menu-system">
+                        <button class="main-menu-btn" id="mainMenuBtn">
+                            MENU <i class="fas fa-bars"></i>
+                        </button>
+                        
+                        <!-- Primary Submenu (About CBT & Course Contents) -->
+                        <div class="primary-submenu" id="primarySubmenu">
+                            <button class="menu-btn about-cbt-btn" id="aboutCBTBtn">
+                                About CBT <i class="fas fa-info-circle"></i>
+                            </button>
+                            <button class="menu-btn contents-btn" id="contentsBtn">
+                                Course Contents <i class="fas fa-book"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- About CBT Submenu -->
+                        <div class="secondary-submenu" id="aboutSubmenu">
+                            <button class="menu-btn objectives-btn" id="objectivesBtn">
+                                Objectives <i class="fas fa-bullseye"></i>
+                            </button>
+                            <button class="menu-btn audience-btn" id="audienceBtn">
+                                Target Audience <i class="fas fa-users"></i>
+                            </button>
+                            <button class="menu-btn hci-btn" id="hciBtn">
+                                HCI Considerations <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="menu-btn requirements-btn" id="requirementsBtn">
+                                System Requirements <i class="fas fa-laptop"></i>
+                            </button>
+                            <button class="menu-btn navigation-btn" id="navigationBtn">
+                                Navigation Info <i class="fas fa-directions"></i>
+                            </button>
+                            <button class="menu-btn close-btn" id="closeAboutBtn">
+                                Close <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Course Contents Display -->
+                        <div class="contents-display" id="contentsDisplay">
+                            <div class="pillar-card" onclick="navigatePage(3)">
+                                <div class="pillar-icon"><i class="fas fa-cube"></i></div>
+                                <div class="pillar-content">
+                                    <h3>Introduction to OOP</h3>
+                                    <p>Basic concepts of Object-Oriented Programming</p>
+                                </div>
+                            </div>
+                            
+                            <div class="pillar-card" onclick="navigatePage(4)">
+                                <div class="pillar-icon"><i class="fas fa-lock"></i></div>
+                                <div class="pillar-content">
+                                    <h3>Encapsulation</h3>
+                                    <p>Bundling data and methods that operate on that data</p>
+                                </div>
+                            </div>
+                            
+                            <div class="pillar-card" onclick="navigatePage(5)">
+                                <div class="pillar-icon"><i class="fas fa-eye-slash"></i></div>
+                                <div class="pillar-content">
+                                    <h3>Abstraction</h3>
+                                    <p>Hiding complex implementation details</p>
+                                </div>
+                            </div>
+                            
+                            <div class="pillar-card" onclick="navigatePage(6)">
+                                <div class="pillar-icon"><i class="fas fa-code-branch"></i></div>
+                                <div class="pillar-content">
+                                    <h3>Inheritance</h3>
+                                    <p>Creating new classes from existing ones</p>
+                                </div>
+                            </div>
+                            
+                            <div class="pillar-card" onclick="navigatePage(7)">
+                                <div class="pillar-icon"><i class="fas fa-shapes"></i></div>
+                                <div class="pillar-content">
+                                    <h3>Polymorphism</h3>
+                                    <p>Using a single interface for different data types</p>
+                                </div>
+                            </div>
+                            
+                            <button class="menu-btn close-btn" id="closeContentsBtn">
+                                Close <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- Content Display Area -->
+                        <div class="content-display" id="contentDisplay">
+                            <div class="content-text" id="contentText"></div>
+                            <button class="menu-btn close-btn" id="closeContentBtn">
+                                Close <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(1)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <button class="nav-btn" onclick="navigatePage(3)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 3: Introduction to OOP -->
+    <section class="page" id="page3">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Introduction to OOP</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text">
+                    <h2><i class="fas fa-cube"></i> Object-Oriented Programming</h2>
+                    <p>OOP is a programming paradigm centered around objects rather than actions. 
+                    It organizes software design around data, or objects, rather than functions and logic.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Core Concepts:</h3>
+                    <ul style="padding-left: 2rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <li><strong>Class:</strong> A blueprint for creating objects</li>
+                        <li><strong>Object:</strong> An instance of a class</li>
+                        <li><strong>Attribute:</strong> Data associated with a class or object</li>
+                        <li><strong>Method:</strong> Function associated with a class</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">The Four Pillars of OOP:</h3>
+                    <div style="display: flex; justify-content: space-around; flex-wrap: wrap; margin-top: 1.5rem;">
+                        <div style="text-align: center; margin: 1rem; min-width: 200px;">
+                            <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                <i class="fas fa-lock" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 style="margin-top: 1rem;">Encapsulation</h4>
+                        </div>
+                        <div style="text-align: center; margin: 1rem; min-width: 200px;">
+                            <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                <i class="fas fa-eye-slash" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 style="margin-top: 1rem;">Abstraction</h4>
+                        </div>
+                        <div style="text-align: center; margin: 1rem; min-width: 200px;">
+                            <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                <i class="fas fa-code-branch" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 style="margin-top: 1rem;">Inheritance</h4>
+                        </div>
+                        <div style="text-align: center; margin: 1rem; min-width: 200px;">
+                            <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                                <i class="fas fa-shapes" style="font-size: 2.5rem;"></i>
+                            </div>
+                            <h4 style="margin-top: 1rem;">Polymorphism</h4>
+                        </div>
+                    </div>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Python Example:</h3>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">class</span> <span class="code-function">Car</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-variable">self</span>, make, model, year):
+        <span class="code-variable">self</span>.make = make      <span class="code-comment"># Attribute</span>
+        <span class="code-variable">self</span>.model = model    <span class="code-comment"># Attribute</span>
+        <span class="code-variable">self</span>.year = year      <span class="code-comment"># Attribute</span>
+        <span class="code-variable">self</span>.speed = <span class="code-number">0</span>        <span class="code-comment"># Attribute</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">accelerate</span>(<span class="code-variable">self</span>, increment):  <span class="code-comment"># Method</span>
+        <span class="code-variable">self</span>.speed += increment
+    
+    <span class="code-keyword">def</span> <span class="code-function">brake</span>(<span class="code-variable">self</span>, decrement):    <span class="code-comment"># Method</span>
+        <span class="code-variable">self</span>.speed = max(<span class="code-number">0</span>, <span class="code-variable">self</span>.speed - decrement)
+    
+    <span class="code-keyword">def</span> <span class="code-function">display_info</span>(<span class="code-variable">self</span>):       <span class="code-comment"># Method</span>
+        <span class="code-keyword">print</span>(<span class="code-variable">f</span><span class="code-string">"{self.year} {self.make} {self.model} - Speed: {self.speed} mph"</span>)
+
+<span class="code-comment"># Create an object (instance of Car)</span>
+my_car = Car(<span class="code-string">"Toyota"</span>, <span class="code-string">"Camry"</span>, <span class="code-number">2022</span>)
+my_car.accelerate(<span class="code-number">30</span>)
+my_car.display_info()  <span class="code-comment"># Output: 2022 Toyota Camry - Speed: 30 mph</span></pre>
+                    </div>
+                </div>
+                
+                <!-- SIMULATION CONTENT -->
+                <div class="simulation-content">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-cube"></i>
+                        </div>
+                        <div class="concept-info">
+                            <h2>Interactive OOP Simulation</h2>
+                            <p>Create and interact with a car object to understand OOP concepts</p>
+                        </div>
+                    </div>
+                    
+                    <div class="simulation-area">
+                        <div class="interactive">
+                            <h3>Car Simulation</h3>
+                            <div class="simulation-container">
+                                <div class="controls">
+                                    <div class="control-group">
+                                        <label for="car-make">Car Make:</label>
+                                        <input type="text" id="car-make" value="Toyota">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="car-model">Car Model:</label>
+                                        <input type="text" id="car-model" value="Camry">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="car-year">Year:</label>
+                                        <input type="number" id="car-year" value="2022">
+                                    </div>
+                                </div>
+                                
+                                <div class="controls">
+                                    <button class="sim-btn" id="create-car">
+                                        <i class="fas fa-car"></i> Create Car Object
+                                    </button>
+                                </div>
+                                
+                                <div class="visualization">
+                                    <div class="object">
+                                        <h4 id="car-title">Car Information</h4>
+                                        <p id="car-details">Create a car to see details</p>
+                                        <div id="car-animation" style="font-size: 4rem; text-align: center;">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                        <p id="car-speed">Speed: 0 mph</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="controls">
+                                    <button class="sim-btn" id="accelerate-car">
+                                        <i class="fas fa-tachometer-alt"></i> Accelerate (+10 mph)
+                                    </button>
+                                    <button class="sim-btn" id="brake-car">
+                                        <i class="fas fa-stop-circle"></i> Brake (-10 mph)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(2)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" onclick="navigatePage(4)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 4: Encapsulation -->
+    <section class="page" id="page4">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Encapsulation</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text">
+                    <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem;">
+                            <i class="fas fa-lock" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2>Encapsulation in OOP</h2>
+                    </div>
+                    
+                    <p>Encapsulation is the bundling of data (attributes) and methods (functions) that operate on the data into a single unit, i.e., a class. It helps restrict direct access to some components, which is a means of preventing accidental interference and misuse.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Key Principles:</h3>
+                    <ul style="padding-left: 2rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <li>Data hiding using private variables</li>
+                        <li>Controlled access through public methods</li>
+                        <li>Protection of object integrity</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Python Example:</h3>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">class</span> <span class="code-function">BankAccount</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-variable">self</span>, owner, balance):
+        <span class="code-variable">self</span>.owner = owner
+        <span class="code-variable">self</span>.__balance = balance  <span class="code-comment"># Private variable</span>
+    
+    <span class="code-keyword">def</span> <span class="code-function">deposit</span>(<span class="code-variable">self</span>, amount):
+        <span class="code-keyword">if</span> amount > <span class="code-number">0</span>:
+            <span class="code-variable">self</span>.__balance += amount
+            <span class="code-keyword">print</span>(<span class="code-variable">f</span><span class="code-string">"Deposited ${amount}. New balance: ${self.__balance}"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">withdraw</span>(<span class="code-variable">self</span>, amount):
+        <span class="code-keyword">if</span> <span class="code-number">0</span> < amount <= <span class="code-variable">self</span>.__balance:
+            <span class="code-variable">self</span>.__balance -= amount
+            <span class="code-keyword">print</span>(<span class="code-variable">f</span><span class="code-string">"Withdrew ${amount}. New balance: ${self.__balance}"</span>)
+        <span class="code-keyword">else</span>:
+            <span class="code-keyword">print</span>(<span class="code-string">"Insufficient funds!"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">get_balance</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.__balance
+
+<span class="code-comment"># Create account</span>
+account = BankAccount(<span class="code-string">"John Doe"</span>, <span class="code-number">1000</span>)
+account.deposit(<span class="code-number">500</span>)  <span class="code-comment"># Deposited $500. New balance: $1500</span>
+account.withdraw(<span class="code-number">200</span>) <span class="code-comment"># Withdrew $200. New balance: $1300</span>
+
+<span class="code-comment"># Trying to access private variable directly</span>
+<span class="code-keyword">print</span>(account.__balance)  <span class="code-comment"># Error: AttributeError</span>
+<span class="code-keyword">print</span>(account.get_balance()) <span class="code-comment"># Correct way: 1300</span></pre>
+                    </div>
+                </div>
+                
+                <!-- SIMULATION CONTENT -->
+                <div class="simulation-content">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="concept-info">
+                            <h2>Encapsulation Simulation</h2>
+                            <p>Interact with a bank account to understand encapsulation</p>
+                        </div>
+                    </div>
+                    
+                    <div class="simulation-area">
+                        <div class="interactive">
+                            <h3>Bank Account Simulation</h3>
+                            <div class="simulation-container">
+                                <div class="controls">
+                                    <div class="control-group">
+                                        <label for="account-name">Account Holder:</label>
+                                        <input type="text" id="account-name" value="John Doe">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="action">Action:</label>
+                                        <select id="action">
+                                            <option value="deposit">Deposit</option>
+                                            <option value="withdraw">Withdraw</option>
+                                            <option value="check">Check Balance</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="amount">Amount ($):</label>
+                                        <input type="number" id="amount" value="100" min="1">
+                                    </div>
+                                </div>
+                                <br>
+                                <button class="sim-btn" id="execute-encap">
+                                    <i class="fas fa-play"></i> Execute Action
+                                </button>
+                                
+                                <div class="visualization">
+                                    <div class="object">
+                                        <h4>Bank Account</h4>
+                                        <p id="account-owner">Owner: John Doe</p>
+                                        <p id="account-balance">Balance: $1000</p>
+                                        <p id="account-status">Status: Ready</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(3)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" onclick="navigatePage(5)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 5: Abstraction -->
+    <section class="page" id="page5">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Abstraction</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text">
+                    <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem;">
+                            <i class="fas fa-eye-slash" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2>Abstraction in OOP</h2>
+                    </div>
+                    
+                    <p>Abstraction hides the complex implementation details and shows only the essential features. It helps reduce complexity and allows programmers to focus on interactions at a higher level.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Key Principles:</h3>
+                    <ul style="padding-left: 2rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <li>Hiding implementation complexity</li>
+                        <li>Exposing only necessary interfaces</li>
+                        <li>Using abstract classes to define interfaces</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Python Example:</h3>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">from</span> abc <span class="code-keyword">import</span> ABC, abstractmethod
+
+<span class="code-keyword">class</span> <span class="code-function">Vehicle</span>(ABC):  <span class="code-comment"># Abstract class</span>
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">start_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">pass</span>
+    
+    @abstractmethod
+    <span class="code-keyword">def</span> <span class="code-function">stop_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">pass</span>
+
+<span class="code-keyword">class</span> <span class="code-function">Car</span>(Vehicle):
+    <span class="code-keyword">def</span> <span class="code-function">start_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Car engine started"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">stop_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Car engine stopped"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">Motorcycle</span>(Vehicle):
+    <span class="code-keyword">def</span> <span class="code-function">start_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Motorcycle engine started"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-function">stop_engine</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Motorcycle engine stopped"</span>)
+
+<span class="code-comment"># Usage</span>
+car = Car()
+car.start_engine()  <span class="code-comment"># Output: Car engine started</span>
+
+bike = Motorcycle()
+bike.start_engine() <span class="code-comment"># Output: Motorcycle engine started</span></pre>
+                    </div>
+                </div>
+                
+                <!-- SIMULATION CONTENT -->
+                <div class="simulation-content">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-eye-slash"></i>
+                        </div>
+                        <div class="concept-info">
+                            <h2>Abstraction Simulation</h2>
+                            <p>Control different vehicles to understand abstraction</p>
+                        </div>
+                    </div>
+                    
+                    <div class="simulation-area">
+                        <div class="interactive">
+                            <h3>Vehicle Control Simulation</h3>
+                            <div class="simulation-container">
+                                <div class="controls">
+                                    <div class="control-group">
+                                        <label for="vehicle-type">Vehicle Type:</label>
+                                        <select id="vehicle-type">
+                                            <option value="car">Gasoline Car</option>
+                                            <option value="electric">Electric Car</option>
+                                            <option value="motorcycle">Motorcycle</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="controls">
+                                    <button class="sim-btn" id="start-engine">
+                                        <i class="fas fa-power-off"></i> Start Engine
+                                    </button>
+                                    <button class="sim-btn" id="stop-engine">
+                                        <i class="fas fa-stop-circle"></i> Stop Engine
+                                    </button>
+                                </div>
+                                
+                                <div class="visualization">
+                                    <div class="object">
+                                        <h4 id="vehicle-title">Gasoline Car</h4>
+                                        <p id="engine-status">Engine: Off</p>
+                                        <div id="vehicle-animation" style="font-size: 4rem; text-align: center;">
+                                            <i class="fas fa-car"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(4)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" onclick="navigatePage(6)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 6: Inheritance -->
+    <section class="page" id="page6">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Inheritance</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text">
+                    <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem;">
+                            <i class="fas fa-code-branch" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2>Inheritance in OOP</h2>
+                    </div>
+                    
+                    <p>Inheritance allows a class (child) to inherit properties and behavior (methods) from another class (parent). This promotes code reuse and establishes a relationship between classes.</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Key Concepts:</h3>
+                    <ul style="padding-left: 2rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <li><strong>Base Class (Parent):</strong> Class being inherited from</li>
+                        <li><strong>Derived Class (Child):</strong> Class that inherits</li>
+                        <li><strong>Method Overriding:</strong> Redefining a method in the child class</li>
+                        <li><strong>super():</strong> Access parent class methods</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Python Example:</h3>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">class</span> <span class="code-function">Animal</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-variable">self</span>, name):
+        <span class="code-variable">self</span>.name = name
+    
+    <span class="code-keyword">def</span> <span class="code-function">speak</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Animal sound"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">Dog</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">speak</span>(<span class="code-variable">self</span>):  <span class="code-comment"># Method overriding</span>
+        <span class="code-keyword">print</span>(<span class="code-string">"Woof!"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">Cat</span>(Animal):
+    <span class="code-keyword">def</span> <span class="code-function">speak</span>(<span class="code-variable">self</span>):  <span class="code-comment"># Method overriding</span>
+        <span class="code-keyword">print</span>(<span class="code-string">"Meow!"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">GoldenRetriever</span>(Dog):
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-variable">self</span>, name, color):
+        <span class="code-keyword">super</span>().__init__(name)  <span class="code-comment"># Call parent constructor</span>
+        <span class="code-variable">self</span>.color = color
+    
+    <span class="code-keyword">def</span> <span class="code-function">fetch</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Fetching the ball!"</span>)
+
+<span class="code-comment"># Usage</span>
+animal = Animal(<span class="code-string">"Generic"</span>)
+animal.speak()  <span class="code-comment"># Output: Animal sound</span>
+
+dog = Dog(<span class="code-string">"Buddy"</span>)
+dog.speak()     <span class="code-comment"># Output: Woof!</span>
+
+cat = Cat(<span class="code-string">"Whiskers"</span>)
+cat.speak()     <span class="code-comment"># Output: Meow!</span>
+
+golden = GoldenRetriever(<span class="code-string">"Max"</span>, <span class="code-string">"Golden"</span>)
+golden.speak()  <span class="code-comment"># Output: Woof! (inherited from Dog)</span>
+golden.fetch()  <span class="code-comment"># Output: Fetching the ball!</span></pre>
+                    </div>
+                </div>
+                
+                <!-- SIMULATION CONTENT -->
+                <div class="simulation-content">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-code-branch"></i>
+                        </div>
+                        <div class="concept-info">
+                            <h2>Inheritance Simulation</h2>
+                            <p>Interact with animals to understand inheritance</p>
+                        </div>
+                    </div>
+                    
+                    <div class="simulation-area">
+                        <div class="interactive">
+                            <h3>Animal Kingdom Simulation</h3>
+                            <div class="simulation-container">
+                                <div class="controls">
+                                    <div class="control-group">
+                                        <label for="animal-type">Animal Type:</label>
+                                        <select id="animal-type">
+                                            <option value="dog">Dog</option>
+                                            <option value="cat">Cat</option>
+                                            <option value="retriever">Golden Retriever</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="animal-name">Animal Name:</label>
+                                        <input type="text" id="animal-name" value="Buddy">
+                                    </div>
+                                </div>
+                                
+                                <div class="controls">
+                                    <button class="sim-btn" id="animal-speak">
+                                        <i class="fas fa-comment"></i> Make Sound
+                                    </button>
+                                    <button class="sim-btn" id="animal-action">
+                                        <i class="fas fa-running"></i> Perform Action
+                                    </button>
+                                </div>
+                                
+                                <div class="visualization">
+                                    <div class="object">
+                                        <h4 id="animal-title">Dog</h4>
+                                        <p id="animal-name-display">Name: Buddy</p>
+                                        <p id="animal-sound">Sound: Woof!</p>
+                                        <div id="animal-animation" style="font-size: 4rem; text-align: center;">
+                                            <i class="fas fa-dog"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(5)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" onclick="navigatePage(7)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 7: Polymorphism -->
+    <section class="page" id="page7">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Polymorphism</h1>
+            </div>
+            
+            <div class="content">
+                <div class="card animated-text">
+                    <div style="display: flex; align-items: center; margin-bottom: 1.5rem;">
+                        <div style="background: rgba(79, 172, 254, 0.2); border-radius: 50%; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-right: 1.5rem;">
+                            <i class="fas fa-shapes" style="font-size: 2rem;"></i>
+                        </div>
+                        <h2>Polymorphism in OOP</h2>
+                    </div>
+                    
+                    <p>Polymorphism allows objects of different classes to be treated as objects of a common superclass. It enables a single interface to represent different underlying forms (data types).</p>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Key Concepts:</h3>
+                    <ul style="padding-left: 2rem; margin-top: 1rem; font-size: 1.1rem; line-height: 1.8;">
+                        <li><strong>Method Overriding:</strong> Redefining a method in a subclass</li>
+                        <li><strong>Duck Typing:</strong> Python's approach to polymorphism</li>
+                        <li><strong>Operator Overloading:</strong> Defining operators for custom classes</li>
+                    </ul>
+                    
+                    <h3 style="margin-top: 1.5rem; color: #00f2fe;">Python Example:</h3>
+                    <div class="code-block">
+                        <pre><span class="code-keyword">class</span> <span class="code-function">Bird</span>:
+    <span class="code-keyword">def</span> <span class="code-function">fly</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Bird flies"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">Airplane</span>:
+    <span class="code-keyword">def</span> <span class="code-function">fly</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Airplane flies"</span>)
+
+<span class="code-keyword">class</span> <span class="code-function">Drone</span>:
+    <span class="code-keyword">def</span> <span class="code-function">fly</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">"Drone flies"</span>)
+
+<span class="code-comment"># Polymorphic function</span>
+<span class="code-keyword">def</span> <span class="code-function">let_it_fly</span>(flying_object):
+    flying_object.fly()
+
+<span class="code-comment"># Usage</span>
+bird = Bird()
+airplane = Airplane()
+drone = Drone()
+
+let_it_fly(bird)      <span class="code-comment"># Output: Bird flies</span>
+let_it_fly(airplane)  <span class="code-comment"># Output: Airplane flies</span>
+let_it_fly(drone)     <span class="code-comment"># Output: Drone flies</span>
+
+<span class="code-comment"># Operator Overloading Example</span>
+<span class="code-keyword">class</span> <span class="code-function">Vector</span>:
+    <span class="code-keyword">def</span> <span class="code-function">__init__</span>(<span class="code-variable">self</span>, x, y):
+        <span class="code-variable">self</span>.x = x
+        <span class="code-variable">self</span>.y = y
+    
+    <span class="code-keyword">def</span> <span class="code-function">__add__</span>(<span class="code-variable">self</span>, other):  <span class="code-comment"># Overload + operator</span>
+        <span class="code-keyword">return</span> Vector(<span class="code-variable">self</span>.x + other.x, <span class="code-variable">self</span>.y + other.y)
+    
+    <span class="code-keyword">def</span> <span class="code-function">__str__</span>(<span class="code-variable">self</span>):
+        <span class="code-keyword">return</span> <span class="code-variable">f</span><span class="code-string">"Vector({self.x}, {self.y})"</span>
+
+v1 = Vector(<span class="code-number">2</span>, <span class="code-number">3</span>)
+v2 = Vector(<span class="code-number">4</span>, <span class="code-number">5</span>)
+v3 = v1 + v2  <span class="code-comment"># Uses __add__ method</span>
+<span class="code-keyword">print</span>(v3)  <span class="code-comment"># Output: Vector(6, 8)</span></pre>
+                    </div>
+                </div>
+                
+                <!-- SIMULATION CONTENT -->
+                <div class="simulation-content">
+                    <div class="concept-header">
+                        <div class="concept-icon">
+                            <i class="fas fa-shapes"></i>
+                        </div>
+                        <div class="concept-info">
+                            <h2>Polymorphism Simulation</h2>
+                            <p>Control different flying objects to understand polymorphism</p>
+                        </div>
+                    </div>
+                    
+                    <div class="simulation-area">
+                        <div class="interactive">
+                            <h3>Flight Simulation</h3>
+                            <div class="simulation-container">
+                                <div class="controls">
+                                    <div class="control-group">
+                                        <label for="flyer-type">Flyer Type:</label>
+                                        <select id="flyer-type">
+                                            <option value="bird">Bird</option>
+                                            <option value="airplane">Airplane</option>
+                                            <option value="drone">Drone</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <br>
+                                <button class="sim-btn" id="let-it-fly">
+                                    <i class="fas fa-paper-plane"></i> Let It Fly!
+                                </button>
+                                
+                                <div class="visualization">
+                                    <div class="object">
+                                        <h4 id="flyer-title">Bird</h4>
+                                        <div id="flyer-animation" style="font-size: 4rem; text-align: center;">
+                                            <i class="fas fa-dove"></i>
+                                        </div>
+                                        <p id="flight-method">Method: Flapping wings</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(6)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" onclick="navigatePage(8)">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 8: Test Yourself -->
+    <section class="page" id="page8">
+        <div class="container">
+            <div class="header">
+                <h1 class="title">Test Yourself</h1>
+            </div>
+            
+            <div class="content">
+                <div class="quiz-container" id="quiz-container">
+                    <div id="question-section">
+                        <div class="question-header">
+                            <div class="question-number">Question <span id="current-q">1</span> of <span id="total-q">10</span></div>
+                            <div class="timer" id="timer">Time left: 25s</div>
+                        </div>
+                        
+                        <div class="question-text" id="question-text"></div>
+                        
+                        <div id="code-container" class="hidden">
+                            <div class="code-block" id="code-block"></div>
+                        </div>
+                        
+                        <div class="options" id="options-container"></div>
+                        
+                        <div id="saq-container" class="hidden">
+                            <input type="text" class="saq-input" id="saq-input" placeholder="Type your answer here...">
+                        </div>
+                        
+                        <div class="feedback" id="feedback"></div>
+                        
+                        <div class="btn-container">
+                            <button class="btn submit-btn" id="submit-btn">Submit Answer</button>
+                            <button class="btn next-btn" id="next-btn" disabled>Next Question <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div id="results-section" class="results hidden">
+                        <h2>Quiz Results</h2>
+                        <div class="score" id="final-score">0%</div>
+                        <div class="result-message" id="result-message"></div>
+                        <div class="score-breakdown">
+                            <div class="score-card">
+                                <h3>MCQ Score</h3>
+                                <div class="score-value" id="mcq-score">0/6</div>
+                            </div>
+                            <div class="score-card">
+                                <h3>SAQ Score</h3>
+                                <div class="score-value" id="saq-score">0/4</div>
+                            </div>
+                        </div>
+                        <button class="retake-btn" id="retake-btn">
+                            <i class="fas fa-redo"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="nav-buttons">
+                <button class="nav-btn" onclick="navigatePage(7)">
+                    <i class="fas fa-arrow-left"></i> Previous
+                </button>
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+                <button class="nav-btn" id="next-question-btn" onclick="nextQuestion()">
+                    Next <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <!-- Page 9: Thank You -->
+    <section class="page" id="page9">
+        <div class="container">
+            <div class="thank-you">
+                <h1>Thank You!</h1>
+                <p>You've completed the Computer-Based Training on the Four Pillars of Object-Oriented Programming using Python. We hope this interactive experience has helped solidify your understanding of these fundamental concepts.</p>
+                <p>Remember to practice implementing these concepts in your Python projects to master them completely.</p>
+                <div class="score" style="font-size: 3rem;">Happy Coding!</div>
+            </div>
+            
+            <div class="nav-buttons">
+                <div>
+                    <button class="nav-btn home-btn" onclick="navigatePage(1)">
+                        <i class="fas fa-home"></i> Home
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="footer">
+    <p>Developed by <span class="highlight">Argha Mukherjee</span></p>
+    <div class="version">Version 1.0.5 | © 2025 All Rights Reserved</div>
+</div>
+    </section>
+
+    <script>
+        // Create background animation
+        function createBackground() {
+            const container = document.getElementById('bg-animation');
+            const colors = ['#4facfe', '#00f2fe', '#ff9a9e', '#ffcc00', '#50fa7b'];
+            
+            for (let i = 0; i < 15; i++) {
+                const circle = document.createElement('div');
+                circle.classList.add('circle');
+                
+                // Random properties
+                const size = Math.random() * 100 + 50;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 15;
+                
+                circle.style.width = `${size}px`;
+                circle.style.height = `${size}px`;
+                circle.style.background = color;
+                circle.style.left = `${left}%`;
+                circle.style.top = `${top}%`;
+                circle.style.animationDelay = `${delay}s`;
+                circle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                container.appendChild(circle);
+            }
+        }
+        
+        // Update navigation function to initialize menu when page 2 is shown
+        function navigatePage(pageNumber) {
+            // Stop all audio first
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            
+            // Show new page
+            document.querySelector('.page.active').classList.remove('active');
+            const newPage = document.getElementById(`page${pageNumber}`);
+            newPage.classList.add('active');
+            
+            // Play audio for new page
+            const audio = document.getElementById(`page${pageNumber}-audio`);
+            if (audio) {
+                audio.play().catch(e => console.log("Audio play failed:", e));
+            }
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Initialize quiz when coming to page 8
+            if (pageNumber === 8 && typeof initQuiz === 'function') {
+                initQuiz();
+            }
+            
+            // Reset quiz navigation button when leaving page 8
+            if (pageNumber !== 8) {
+                const nextBtnNav = document.getElementById('next-question-btn');
+                if (nextBtnNav) {
+                    nextBtnNav.innerHTML = 'Next <i class="fas fa-arrow-right"></i>';
+                    nextBtnNav.onclick = function() { nextQuestion(); };
+                }
+            }
+            
+            // Initialize menu when page 2 is shown
+            if (pageNumber === 2) {
+                setupMenuSystem();
+            }
+            
+            // Initialize simulation controls for the current page
+            initSimulation(pageNumber);
+        }
+        
+        // Quiz functionality
+        const questions = [
+            // MCQ Questions (6)
+            {
+                type: "mcq",
+                question: "What is the primary purpose of encapsulation?",
+                options: [
+                    "To hide implementation details and restrict access",
+                    "To create multiple instances of a class",
+                    "To enable polymorphism",
+                    "To allow inheritance between classes"
+                ],
+                correct: 0,
+                time: 25
+            },
+            {
+                type: "mcq",
+                question: "Which OOP concept allows a class to derive properties from another class?",
+                options: [
+                    "Encapsulation",
+                    "Abstraction",
+                    "Inheritance",
+                    "Polymorphism"
+                ],
+                correct: 2,
+                time: 25
+            },
+            {
+                type: "mcq",
+                question: "In Python, how do you create a private variable?",
+                options: [
+                    "Using the private keyword",
+                    "Prefixing the variable name with a single underscore (_)",
+                    "Prefixing the variable name with double underscores (__)",
+                    "Using the protected keyword"
+                ],
+                correct: 2,
+                time: 25
+            },
+            {
+                type: "mcq",
+                question: "Which of the following best describes polymorphism?",
+                options: [
+                    "Hiding complex implementation details",
+                    "Bundling data and methods together",
+                    "Creating a hierarchy of classes",
+                    "Using a single interface for different data types"
+                ],
+                correct: 3,
+                time: 25
+            },
+            {
+                type: "mcq",
+                question: "What is the purpose of an abstract class?",
+                options: [
+                    "To prevent instantiation of the class",
+                    "To serve as a blueprint for other classes",
+                    "To hide implementation details",
+                    "All of the above"
+                ],
+                correct: 3,
+                time: 25
+            },
+            {
+                type: "mcq",
+                question: "Which keyword is used to create an abstract class in Python?",
+                options: [
+                    "abstract",
+                    "interface",
+                    "ABC",
+                    "abstractmethod"
+                ],
+                correct: 2,
+                time: 25
+            },
+            // SAQ Questions (4)
+            {
+                type: "saq",
+                question: "Fill in the blanks to complete the BankAccount class with encapsulation:",
+                code: `class BankAccount:
+    def __init__(self, owner, balance):
+        self.owner = owner
+        self.__balance = balance   # Private variable
+
+    def deposit(self, amount):
+        if amount > 0:
+            self.__balance += amount
+
+    def get_balance(self):
+        return __________   # Fill the blank to return the balance`,
+                answer: "self.__balance",
+                time: 40
+            },
+            {
+                type: "saq",
+                question: "What is the OOP concept that hides the complex implementation and shows only the essential features? (one word)",
+                answer: "Abstraction",
+                time: 40
+            },
+            {
+                type: "saq",
+                question: "Fill in the blanks to make the Dog class inherit from Animal:",
+                code: `class Animal:
+    def sound(self):
+        print("Makes a sound")
+
+class Dog(__________):   # Fill the blank for inheritance
+    def sound(self):
+        print("Barks")`,
+                answer: "Animal",
+                time: 40
+            },
+            {
+                type: "saq",
+                question: "What is the ability of an object to take on many forms called? (one word)",
+                answer: "Polymorphism",
+                time: 40
+            }
+        ];
+
+        // DOM elements
+        const questionSection = document.getElementById('question-section');
+        const resultsSection = document.getElementById('results-section');
+        const currentQElement = document.getElementById('current-q');
+        const totalQElement = document.getElementById('total-q');
+        const timerElement = document.getElementById('timer');
+        const questionTextElement = document.getElementById('question-text');
+        const codeContainer = document.getElementById('code-container');
+        const codeBlock = document.getElementById('code-block');
+        const optionsContainer = document.getElementById('options-container');
+        const saqContainer = document.getElementById('saq-container');
+        const saqInput = document.getElementById('saq-input');
+        const feedbackElement = document.getElementById('feedback');
+        const submitBtn = document.getElementById('submit-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const retakeBtn = document.getElementById('retake-btn');
+        const homeBtn = document.getElementById('home-btn');
+        const finalScoreElement = document.getElementById('final-score');
+        const resultMessageElement = document.getElementById('result-message');
+        const mcqScoreElement = document.getElementById('mcq-score');
+        const saqScoreElement = document.getElementById('saq-score');
+
+        // Quiz state
+        let currentQuestionIndex = 0;
+        let score = { mcq: 0, saq: 0 };
+        let timer;
+        let timeLeft;
+        let selectedOption = null;
+        let userAnswer = "";
+        let isQuizCompleted = false;
+
+        // Initialize quiz
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            score = { mcq: 0, saq: 0 };
+            isQuizCompleted = false;
+            questionSection.classList.remove('hidden');
+            resultsSection.classList.add('hidden');
+            loadQuestion();
+        }
+
+        // Load question
+        function loadQuestion() {
+            const question = questions[currentQuestionIndex];
+            
+            // Reset UI
+            feedbackElement.textContent = '';
+            feedbackElement.className = 'feedback';
+            codeContainer.classList.add('hidden');
+            saqContainer.classList.add('hidden');
+            optionsContainer.innerHTML = '';
+            saqInput.value = '';
+            selectedOption = null;
+            userAnswer = "";
+            
+            // Enable/disable buttons
+            submitBtn.disabled = false;
+            nextBtn.disabled = true;
+            
+            // Set question info
+            currentQElement.textContent = currentQuestionIndex + 1;
+            totalQElement.textContent = questions.length;
+            questionTextElement.textContent = question.question;
+            
+            // Set timer
+            timeLeft = question.time;
+            timerElement.textContent = `Time left: ${timeLeft}s`;
+            
+            // Clear previous timer
+            clearInterval(timer);
+            
+            // Start new timer
+            timer = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = `Time left: ${timeLeft}s`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timer);
+                    submitAnswer();
+                }
+            }, 1000);
+            
+            // Load question content
+            if (question.type === "mcq") {
+                optionsContainer.classList.remove('hidden');
+                
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.classList.add('option');
+                    optionElement.textContent = option;
+                    optionElement.addEventListener('click', () => {
+                        // Clear previous selection
+                        document.querySelectorAll('.option').forEach(opt => {
+                            opt.classList.remove('selected');
+                        });
+                        
+                        // Set new selection
+                        optionElement.classList.add('selected');
+                        selectedOption = index;
+                    });
+                    optionsContainer.appendChild(optionElement);
+                });
+            } else {
+                optionsContainer.classList.add('hidden');
+                saqContainer.classList.remove('hidden');
+                
+                if (question.code) {
+                    codeContainer.classList.remove('hidden');
+                    codeBlock.textContent = question.code;
+                }
+            }
+        }
+
+        // Submit answer
+        function submitAnswer() {
+            clearInterval(timer);
+            
+            const question = questions[currentQuestionIndex];
+            let isCorrect = false;
+            
+            submitBtn.disabled = true;
+            nextBtn.disabled = false;
+            
+            if (question.type === "mcq") {
+                if (selectedOption === null) {
+                    feedbackElement.textContent = "Please select an answer!";
+                    feedbackElement.classList.add('incorrect');
+                    return;
+                }
+                
+                isCorrect = selectedOption === question.correct;
+                const options = document.querySelectorAll('.option');
+                
+                options[question.correct].classList.add('correct');
+                
+                if (isCorrect) {
+                    feedbackElement.textContent = "Correct! Well done!";
+                    feedbackElement.classList.add('correct');
+                    score.mcq++;
+                } else {
+                    options[selectedOption].classList.add('incorrect');
+                    feedbackElement.textContent = `Incorrect! The right answer is: ${question.options[question.correct]}`;
+                    feedbackElement.classList.add('incorrect');
+                }
+            } else {
+                userAnswer = saqInput.value;
+                
+                if (!userAnswer.trim()) {
+                    feedbackElement.textContent = "Please enter an answer!";
+                    feedbackElement.classList.add('incorrect');
+                    return;
+                }
+                
+                isCorrect = userAnswer.trim().toLowerCase() === question.answer.toLowerCase();
+                
+                if (isCorrect) {
+                    feedbackElement.textContent = "Correct! Well done!";
+                    feedbackElement.classList.add('correct');
+                    score.saq++;
+                } else {
+                    feedbackElement.textContent = `Incorrect! The right answer is: ${question.answer}`;
+                    feedbackElement.classList.add('incorrect');
+                }
+            }
+        }
+
+        // Next question
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < questions.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // Show results
+        function showResults() {
+            questionSection.classList.add('hidden');
+            resultsSection.classList.remove('hidden');
+            
+            const totalScore = score.mcq + score.saq;
+            const percentage = Math.round((totalScore / questions.length) * 100);
+            
+            finalScoreElement.textContent = `${percentage}%`;
+            mcqScoreElement.textContent = `${score.mcq}/6`;
+            saqScoreElement.textContent = `${score.saq}/4`;
+            
+            // Set result message
+            let message = '';
+            if (percentage >= 80) {
+                message = 'Excellent! You have a strong understanding of OOP concepts.';
+            } else if (percentage >= 50) {
+                message = 'Good job! You understand the basics but could use some more practice.';
+            } else {
+                message = 'Keep practicing! Review the material and try again.';
+            }
+            resultMessageElement.textContent = message;
+            
+            // Update navigation button
+            const nextBtnNav = document.getElementById('next-question-btn');
+            nextBtnNav.onclick = function() { navigatePage(9); };
+            nextBtnNav.innerHTML = 'Continue to Thank You <i class="fas fa-arrow-right"></i>';
+        }
+
+        // Event listeners
+        submitBtn.addEventListener('click', submitAnswer);
+        nextBtn.addEventListener('click', nextQuestion);
+        retakeBtn.addEventListener('click', initQuiz);
+        homeBtn.addEventListener('click', () => navigatePage(1));
+
+        // Initialize quiz when page is shown
+        function initQuizOnPage8() {
+            if (document.querySelector('.page.active').id === 'page8') {
+                initQuiz();
+            }
+        }
+
+        // Menu System for Page 2
+        function setupMenuSystem() {
+            // Elements
+            const mainMenuBtn = document.getElementById('mainMenuBtn');
+            const primarySubmenu = document.getElementById('primarySubmenu');
+            const aboutCBTBtn = document.getElementById('aboutCBTBtn');
+            const contentsBtn = document.getElementById('contentsBtn');
+            const aboutSubmenu = document.getElementById('aboutSubmenu');
+            const contentsDisplay = document.getElementById('contentsDisplay');
+            const contentDisplay = document.getElementById('contentDisplay');
+            const contentText = document.getElementById('contentText');
+            
+            // Content data
+            const contentData = {
+                objectives: `
+                    <h3>After going through this CBT learner will be able to:</h3>
+                    <ul>
+                        <li>Explain the basics of Object-Oriented Programming</li>
+                        <li>Develop skills on basic OOP tools and techniques</li>
+                        <li>Help others to learn OOP concepts</li>
+                    </ul>
+                `,
+                audience: `
+                    <h3>Target Audience:</h3>
+                    <ul>
+                        <li>Teenagers of age 13 to 16 years</li>
+                        <li>Undergraduate students</li>
+                        <li>Computer science students</li>
+                        <li>Anyone interested to know about OOP</li>
+                    </ul>
+                `,
+                hci: `
+                    <h3>HCI Considerations:</h3>
+                    <p>The CBT will be best viewed with screen resolution of 1024 by 720 pixels and color quality of 32 bit. All the characters, objects, texts, and backgrounds have been created keeping in mind the HCI considerations.</p>
+                    <p>After planning the CBT, the background of each screen, different colors of characters were set. The colors are used, as they are soothing to human eyes. It was also considering that these colors are easy to perceive on the said background.</p>
+                `,
+                requirements: `
+                    <h3>System Requirements</h3>
+                    <h4>Hardware Specifications:</h4>
+                    <ul>
+                        <li>PIII Processor</li>
+                        <li>4 GB RAM</li>
+                        <li>Hard disk (20 GB)</li>
+                        <li>CD ROM</li>
+                        <li>CD Writer</li>
+                        <li>Color Monitor (screen resolution 1020 X 720 Pixels)</li>
+                        <li>Mouse</li>
+                        <li>Speaker</li>
+                    </ul>
+                    <h4>Software Specifications:</h4>
+                    <ul>
+                        <li>Adobe Animate - 16.01.119</li>
+                        <li>Blender - 3.65</li>
+                        <li>Audacity - 3.4.2 (64 bit exe)</li>
+                        <li>GIMP - 2.10.34</li>
+                        <li>Matlab - R2021a (9.10.0.1602886)</li>
+                        <li>Any Web browser</li>
+                    </ul>
+                `,
+                navigation: `
+                    <h3>Navigation Information</h3>
+                    <p>This CBT has the following navigation controls:</p>
+                    <ul>
+                        <li><strong>Menu Button:</strong> Opens the main menu with options</li>
+                        <li><strong>Previous/Next Buttons:</strong> Navigate between pages</li>
+                        <li><strong>Pillar Cards:</strong> Click to jump to specific OOP concepts</li>
+                        <li><strong>Close Buttons:</strong> Close any open menus or content displays</li>
+                    </ul>
+                    <p>The navigation is designed to be intuitive and user-friendly with clear visual cues.</p>
+                `
+            };
+            
+            // Toggle primary menu
+            if (mainMenuBtn) {
+                mainMenuBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    primarySubmenu.style.display = primarySubmenu.style.display === 'flex' ? 'none' : 'flex';
+                    aboutSubmenu.style.display = 'none';
+                    contentsDisplay.style.display = 'none';
+                    contentDisplay.style.display = 'none';
+                });
+            }
+            
+            // About CBT button
+            if (aboutCBTBtn) {
+                aboutCBTBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    aboutSubmenu.style.display = 'flex';
+                    primarySubmenu.style.display = 'none';
+                    contentsDisplay.style.display = 'none';
+                });
+            }
+            
+            // Contents button
+            if (contentsBtn) {
+                contentsBtn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    contentsDisplay.style.display = 'flex';
+                    primarySubmenu.style.display = 'none';
+                    aboutSubmenu.style.display = 'none';
+                });
+            }
+            
+            // Close buttons
+            document.querySelectorAll('.close-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    if (aboutSubmenu) aboutSubmenu.style.display = 'none';
+                    if (contentsDisplay) contentsDisplay.style.display = 'none';
+                    if (contentDisplay) contentDisplay.style.display = 'none';
+                });
+            });
+            
+            // About CBT submenu buttons
+            const infoButtons = [
+                {id: 'objectivesBtn', content: contentData.objectives},
+                {id: 'audienceBtn', content: contentData.audience},
+                {id: 'hciBtn', content: contentData.hci},
+                {id: 'requirementsBtn', content: contentData.requirements},
+                {id: 'navigationBtn', content: contentData.navigation}
+            ];
+            
+            infoButtons.forEach(button => {
+                const btn = document.getElementById(button.id);
+                if (btn) {
+                    btn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        contentText.innerHTML = button.content;
+                        contentDisplay.style.display = 'block';
+                    });
+                }
+            });
+            
+            // Close menus when clicking outside
+            document.addEventListener('click', function() {
+                if (primarySubmenu) primarySubmenu.style.display = 'none';
+                if (aboutSubmenu) aboutSubmenu.style.display = 'none';
+                if (contentsDisplay) contentsDisplay.style.display = 'none';
+            });
+            
+            // Prevent closing when clicking inside menus
+            const menus = [primarySubmenu, aboutSubmenu, contentsDisplay, contentDisplay];
+            menus.forEach(menu => {
+                if (menu) {
+                    menu.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                    });
+                }
+            });
+        }
+        
+        // Initialize simulation controls
+        function initSimulation(pageNumber) {
+            // Page 3: Introduction to OOP Simulation
+            if (pageNumber === 3) {
+                document.getElementById('create-car')?.addEventListener('click', function() {
+                    const make = document.getElementById('car-make').value;
+                    const model = document.getElementById('car-model').value;
+                    const year = document.getElementById('car-year').value;
+                    
+                    document.getElementById('car-title').textContent = `${year} ${make} ${model}`;
+                    document.getElementById('car-details').textContent = `${year} ${make} ${model}`;
+                    document.getElementById('car-speed').textContent = "Speed: 0 mph";
+                    document.getElementById('car-animation').innerHTML = '<i class="fas fa-car"></i>';
+                    document.getElementById('car-animation').style.color = '#4facfe';
+                });
+                
+                document.getElementById('accelerate-car')?.addEventListener('click', function() {
+                    const speedElem = document.getElementById('car-speed');
+                    const currentSpeed = parseInt(speedElem.textContent.split(' ')[1]) || 0;
+                    const newSpeed = currentSpeed + 10;
+                    speedElem.textContent = `Speed: ${newSpeed} mph`;
+                    
+                    // Change car color based on speed
+                    const animation = document.getElementById('car-animation');
+                    if (newSpeed > 60) {
+                        animation.style.color = '#ff6b6b';
+                    } else if (newSpeed > 30) {
+                        animation.style.color = '#ffcc00';
+                    } else {
+                        animation.style.color = '#4facfe';
+                    }
+                });
+                
+                document.getElementById('brake-car')?.addEventListener('click', function() {
+                    const speedElem = document.getElementById('car-speed');
+                    const currentSpeed = parseInt(speedElem.textContent.split(' ')[1]) || 0;
+                    const newSpeed = Math.max(0, currentSpeed - 10);
+                    speedElem.textContent = `Speed: ${newSpeed} mph`;
+                    
+                    // Change car color based on speed
+                    const animation = document.getElementById('car-animation');
+                    if (newSpeed > 60) {
+                        animation.style.color = '#ff6b6b';
+                    } else if (newSpeed > 30) {
+                        animation.style.color = '#ffcc00';
+                    } else {
+                        animation.style.color = '#4facfe';
+                    }
+                });
+            }
+            
+            // Page 4: Encapsulation Simulation
+            if (pageNumber === 4) {
+                document.getElementById('execute-encap')?.addEventListener('click', function() {
+                    const action = document.getElementById('action').value;
+                    const amount = parseInt(document.getElementById('amount').value);
+                    const balanceElem = document.getElementById('account-balance');
+                    const statusElem = document.getElementById('account-status');
+                    
+                    // Get current balance
+                    let balance = parseInt(balanceElem.textContent.split('$')[1]);
+                    
+                    if (action === 'deposit') {
+                        if (amount > 0) {
+                            balance += amount;
+                            statusElem.textContent = `Status: Deposited $${amount}`;
+                        } else {
+                            statusElem.textContent = 'Status: Invalid deposit amount';
+                            return;
+                        }
+                    } else if (action === 'withdraw') {
+                        if (amount > 0 && amount <= balance) {
+                            balance -= amount;
+                            statusElem.textContent = `Status: Withdrew $${amount}`;
+                        } else {
+                            statusElem.textContent = 'Status: Invalid withdrawal amount';
+                            return;
+                        }
+                    } else {
+                        statusElem.textContent = `Status: Current balance is $${balance}`;
+                        return;
+                    }
+                    
+                    balanceElem.textContent = `Balance: $${balance}`;
+                });
+            }
+            
+            // Page 5: Abstraction Simulation
+            if (pageNumber === 5) {
+                document.getElementById('start-engine')?.addEventListener('click', function() {
+                    const vehicleType = document.getElementById('vehicle-type').value;
+                    const statusElem = document.getElementById('engine-status');
+                    const animationElem = document.getElementById('vehicle-animation');
+                    const titleElem = document.getElementById('vehicle-title');
+                    
+                    let message = '';
+                    let icon = '';
+                    
+                    switch(vehicleType) {
+                        case 'car':
+                            message = 'Engine started with ignition key';
+                            icon = '<i class="fas fa-car"></i>';
+                            titleElem.textContent = 'Gasoline Car';
+                            break;
+                        case 'electric':
+                            message = 'Electric motor activated with button';
+                            icon = '<i class="fas fa-car-battery"></i>';
+                            titleElem.textContent = 'Electric Car';
+                            break;
+                        case 'motorcycle':
+                            message = 'Motorcycle engine started with kick-start';
+                            icon = '<i class="fas fa-motorcycle"></i>';
+                            titleElem.textContent = 'Motorcycle';
+                            break;
+                    }
+                    
+                    statusElem.textContent = `Engine: Running`;
+                    animationElem.innerHTML = icon;
+                    animationElem.style.color = '#50fa7b';
+                });
+                
+                document.getElementById('stop-engine')?.addEventListener('click', function() {
+                    const statusElem = document.getElementById('engine-status');
+                    const animationElem = document.getElementById('vehicle-animation');
+                    
+                    statusElem.textContent = `Engine: Off`;
+                    animationElem.style.color = '#ff6b6b';
+                });
+            }
+            
+            // Page 6: Inheritance Simulation
+            if (pageNumber === 6) {
+                document.getElementById('animal-speak')?.addEventListener('click', function() {
+                    const animalType = document.getElementById('animal-type').value;
+                    const name = document.getElementById('animal-name').value;
+                    const soundElem = document.getElementById('animal-sound');
+                    const titleElem = document.getElementById('animal-title');
+                    const animationElem = document.getElementById('animal-animation');
+                    
+                    let sound = '';
+                    let icon = '';
+                    
+                    switch(animalType) {
+                        case 'dog':
+                            sound = 'Woof! Woof!';
+                            icon = '<i class="fas fa-dog"></i>';
+                            titleElem.textContent = 'Dog';
+                            break;
+                        case 'cat':
+                            sound = 'Meow!';
+                            icon = '<i class="fas fa-cat"></i>';
+                            titleElem.textContent = 'Cat';
+                            break;
+                        case 'retriever':
+                            sound = 'Golden Retriever says: Woof! I can fetch!';
+                            icon = '<i class="fas fa-dog"></i>';
+                            titleElem.textContent = 'Golden Retriever';
+                            break;
+                    }
+                    
+                    soundElem.textContent = `Sound: ${sound}`;
+                    animationElem.innerHTML = icon;
+                    document.getElementById('animal-name-display').textContent = `Name: ${name}`;
+                });
+                
+                document.getElementById('animal-action')?.addEventListener('click', function() {
+                    const animalType = document.getElementById('animal-type').value;
+                    const animationElem = document.getElementById('animal-animation');
+                    
+                    if (animalType === 'retriever') {
+                        animationElem.style.transform = 'translateX(50px) rotate(15deg)';
+                        setTimeout(() => {
+                            animationElem.style.transform = 'translateX(0) rotate(0)';
+                        }, 1000);
+                    } else {
+                        animationElem.style.transform = 'scale(1.2)';
+                        setTimeout(() => {
+                            animationElem.style.transform = 'scale(1)';
+                        }, 500);
+                    }
+                });
+            }
+            
+            // Page 7: Polymorphism Simulation
+            if (pageNumber === 7) {
+                document.getElementById('let-it-fly')?.addEventListener('click', function() {
+                    const flyerType = document.getElementById('flyer-type').value;
+                    const titleElem = document.getElementById('flyer-title');
+                    const methodElem = document.getElementById('flight-method');
+                    const animationElem = document.getElementById('flyer-animation');
+                    
+                    let method = '';
+                    let icon = '';
+                    
+                    switch(flyerType) {
+                        case 'bird':
+                            method = 'Flapping wings';
+                            icon = '<i class="fas fa-dove"></i>';
+                            titleElem.textContent = 'Bird';
+                            break;
+                        case 'airplane':
+                            method = 'Using jet engines';
+                            icon = '<i class="fas fa-plane"></i>';
+                            titleElem.textContent = 'Airplane';
+                            break;
+                        case 'drone':
+                            method = 'With rotating propellers';
+                            icon = '<i class="fas fa-helicopter"></i>';
+                            titleElem.textContent = 'Drone';
+                            break;
+                    }
+                    
+                    methodElem.textContent = `Method: ${method}`;
+                    animationElem.innerHTML = icon;
+                    
+                    // Animate the flying object
+                    animationElem.style.transition = 'transform 2s';
+                    animationElem.style.transform = 'translateY(-50px)';
+                    
+                    setTimeout(() => {
+                        animationElem.style.transform = 'translateY(0)';
+                    }, 2000);
+                });
+            }
+        }
+        
+        // Initialize on load
+        window.onload = function() {
+            createBackground();
+            
+            // Audio control
+            const audioControl = document.getElementById('audio-control');
+            if (audioControl) {
+                audioControl.addEventListener('click', function() {
+                    const icon = this.querySelector('i');
+                    if (icon.classList.contains('fa-volume-up')) {
+                        icon.classList.remove('fa-volume-up');
+                        icon.classList.add('fa-volume-mute');
+                        document.querySelectorAll('audio').forEach(audio => {
+                            audio.muted = true;
+                        });
+                    } else {
+                        icon.classList.remove('fa-volume-mute');
+                        icon.classList.add('fa-volume-up');
+                        document.querySelectorAll('audio').forEach(audio => {
+                            audio.muted = false;
+                        });
+                    }
+                });
+            }
+            
+            // Initialize menu system after DOM is ready
+            setupMenuSystem();
+            
+            // Initialize quiz if we're starting on page 8
+            if (document.querySelector('.page.active').id === 'page8') {
+                initQuiz();
+            }
+            
+            // Initialize simulations for the current page
+            const activePage = document.querySelector('.page.active').id.replace('page', '');
+            initSimulation(parseInt(activePage));
+        };
+    </script>
+</body>
+</html>
